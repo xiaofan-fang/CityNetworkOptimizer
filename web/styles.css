@@ -798,13 +798,21 @@ body { background: #f3f6f8; }
 .code-line.pulse { animation: codeLinePulse .55s ease-out; }
 @keyframes codeLinePulse { 0% { background: #2c766a; box-shadow: inset 0 0 0 1px rgba(136,244,222,.55); } 100% { background: #154254; box-shadow: inset 0 0 0 1px rgba(136,244,222,0); } }
 .code-cockpit .reason-text { min-height: 0; margin-top: 9px; padding: 8px 10px; font-size: 11.5px; line-height: 1.65; }
-.code-stats { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 8px; color: #7e939f; font-size: 10.5px; line-height: 1.6; }
-.code-stats b { color: #355968; font-weight: 750; font-family: var(--num); }
+.code-stats { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1.08fr; gap: 6px; margin-top: 9px; }
+.code-stat { min-width: 0; padding: 8px 9px 7px; border: 1px solid #d9e6eb; border-radius: 8px; background: #f6fafc; }
+.code-stat-label { display: block; color: #657f8d; font-size: 10.5px; font-weight: 650; line-height: 1.35; white-space: nowrap; }
+.code-stat-value { display: flex; align-items: baseline; gap: 3px; margin-top: 2px; min-width: 0; }
+.code-stat-value strong { color: #204857; font: 750 20px/1.25 var(--num); letter-spacing: -.01em; }
+.code-stat-value small { color: #80959f; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.code-stat.total { background: #e8f8f2; border-color: #9fdccd; }
+.code-stat.total .code-stat-label { color: #217d6d; }
+.code-stat.total .code-stat-value strong { color: #087666; font-size: 21px; }
 .code-cockpit .transport-row { margin-top: 9px; }
 .code-cockpit .notice-slot:not(:empty) { margin-top: 8px; }
 .code-cockpit .metric-note { margin-top: 8px; }
 @media (max-width: 510px) {
   .code-line { font-size: 10.5px; }
+  .code-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 
