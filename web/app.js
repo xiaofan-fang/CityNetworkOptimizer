@@ -19,6 +19,57 @@
     data: { title: '数据管理', kicker: 'MYSQL PERSISTENCE', enter: enterData }
   };
 
+  const ALGO_CODE = {
+    kruskal: {
+      heading: 'Kruskal 核心代码',
+      sub: '核心逻辑示意 · 排序 + 并查集',
+      lines: [
+        'void kruskal(const Graph *g, AlgoResult *res) {',
+        '    /* ① 边按 (cost, u, v, id) 升序 */',
+        '    merge_sort_edges(order, g->m);',
+        '    dsu_init(&dsu, g->n);',
+        '    for (int i = 0; i < g->m; i++) {',
+        '        int ei = order[i]; Edge *e = &g->edges[ei];',
+        '        int ru = dsu_find(&dsu, e->u);',
+        '        int rv = dsu_find(&dsu, e->v);',
+        '        if (ru != rv) {             /* 不成环 */',
+        '            dsu_union_roots(&dsu, ru, rv);',
+        '            accept(e); cost += e->cost; /* 接纳 */',
+        '        } else {',
+        '            reject(e);              /* 已连通，拒绝 */',
+        '        }',
+        '    }',
+        '    finish(res);',
+        '}'
+      ],
+      active: { init: 3, accept: 11, reject: 13, finish: 16 }
+    },
+    prim: {
+      heading: 'Prim 核心代码',
+      sub: '核心逻辑示意 · 邻接表 + 小顶堆',
+      lines: [
+        'void prim(const Graph *g, int start, AlgoResult *res) {',
+        '    for (v = 0; v < g->n; v++) key[v] = INF;',
+        '    key[start] = 0; visited[start] = 1; cur = start;',
+        '    for (;;) {',
+        '        for (ei : cur 的邻接边) {          // 扫描邻接边',
+        '            if (!visited[to] && e->cost < key[to]) {',
+        '                key[to] = e->cost; parent_edge[to] = ei;',
+        '                heap_push(&heap, {e->cost, to, cur, ei});',
+        '            } else reject(e);             // 不松弛',
+        '        }',
+        '        if (heap_is_empty(&heap)) break;  // 当前分量完成',
+        '        HeapItem it = heap_pop(&heap);',
+        '        if (visited[v] || it.cost != key[v]) continue;',
+        '        visited[v] = 1; accept(e); cost += e->cost;',
+        '    }',
+        '    finish(res);',
+        '}'
+      ],
+      active: { init: 2, select: 3, relax: 8, reject: 9, discard: 13, accept: 14, component_done: 11, finish: 16 }
+    }
+  };
+
   const state = {
     health: null,
     graph: null,
@@ -893,8 +944,39 @@
       ? '关键操作 = 邻接表扫描 + 小顶堆 Push/Pop + 成功松弛。'
       : '关键操作 = 边排序比较 + 并查集 Find 调用 + 边考察。') + ' ' + common;
   }
+  function buildAlgoCode(algorithm) {
+    const cfg = ALGO_CODE[algorithm] || ALGO_CODE.kruskal;
+    setText('algoCodeHeading', cfg.heading);
+    setText('algoCodeSub', cfg.sub);
+    const list = $('algoCodeLines'); if (!list) return;
+    clear(list);
+    cfg.lines.forEach((line, i) => {
+      list.appendChild(h('li', { class: 'code-line', dataset: { line: String(i + 1) } },
+        h('span', { class: 'code-no', text: String(i + 1) }),
+        h('code', { class: 'code-text', text: line })));
+    });
+    list.dataset.algorithm = algorithm;
+  }
+
+  function highlightAlgoCode(step) {
+    const list = $('algoCodeLines'); if (!list) return;
+    const cfg = ALGO_CODE[state.algo.algorithm] || ALGO_CODE.kruskal;
+    const lineNo = step ? (cfg.active[step.type] || 0) : 0;
+    list.querySelectorAll('.code-line').forEach((el) => {
+      el.classList.remove('active', 'pulse');
+      if (lineNo && Number(el.dataset.line) === lineNo) {
+        el.classList.add('active'); void el.offsetWidth; el.classList.add('pulse');
+        el.setAttribute('aria-current', 'step');
+      } else {
+        el.removeAttribute('aria-current');
+      }
+    });
+    list.setAttribute('aria-label', lineNo ? ('算法核心代码，当前高亮第 ' + lineNo + ' 行') : '算法核心代码，等待高亮当前执行行');
+  }
+
   function updateAlgoHeadings() {
     const alg = state.algo.algorithm;
+    buildAlgoCode(alg);
     setText('algoKicker', alg === 'prim' ? 'PRIM VISUALIZER' : 'KRUSKAL VISUALIZER');
     setText('algoTitle', alg === 'prim' ? 'Prim 算法回放' : 'Kruskal 算法回放');
     document.querySelectorAll('#algoSegmented .segment').forEach((b) => b.classList.toggle('active', b.dataset.algorithm === alg));
@@ -1048,6 +1130,7 @@
     setText('algoComponents', result ? (comps || result.component_count || '—') : '—');
     setText('algoSelectedChip', replay.accepted.size + ' 条');
     setText('algoMetricNote', algoMetricNoteText(result));
+    highlightAlgoCode(step);
     const notice = $('algoNotice');
     if (!result) updateNotice(notice, null);
     else if (result.result_kind === 'msf') {
@@ -1067,7 +1150,7 @@
     const icon = $('algoPlayIcon'); if (icon) icon.setAttribute('d', playing ? 'M7 5h3v14H7V5Zm7 0h3v14h-3V5Z' : 'M7 5v14l11-7L7 5Z');
     $('btnAlgoPlay').setAttribute('aria-label', playing ? '暂停回放' : (idx < 0 ? '开始回放' : (idx >= total - 1 ? '重新播放' : '继续播放')));
     const hint = $('algoCanvasHint');
-    if (hint) hint.textContent = result ? ('当前步骤 ' + now + ' / ' + total + ' · 点击下方时间线可跳到任意步骤') : '当前步骤的线路与节点高亮已同步到右侧执行日志';
+    if (hint) hint.textContent = result ? ('当前步骤 ' + now + ' / ' + total + ' · 点击下方时间线可跳到任意步骤') : '当前步骤的线路与节点高亮已同步到右侧代码当前行';
   }
 
   function renderAlgoAccepted(result, replay) {
