@@ -1,0 +1,10 @@
+build/
+config.ini
+*.log
+.vs/
+.idea/
+cmake-build-*/
+tests/.api_base_url
+
+__pycache__/
+*.pyc

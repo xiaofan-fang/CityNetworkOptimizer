@@ -1,0 +1,1 @@
+﻿Mongoose 7.20 (tag 7.20); source: https://github.com/cesanta/mongoose/tree/7.20

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>城市通信网络布线优化系统</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#mainContent">跳到主要内容</a>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="#/overview" aria-label="城市通信网络布线优化系统首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="30" height="30" fill="none"><path d="M24 6 39 15v18L24 42 9 33V15L24 6Z" stroke="white" stroke-width="2"/><path d="M24 15 33 20v10l-9 5-9-5V20l9-5Z" stroke="white" stroke-opacity=".55" stroke-width="1.6"/><circle cx="24" cy="15" r="2.5" fill="white"/><circle cx="33" cy="30" r="2.5" fill="white"/><circle cx="15" cy="30" r="2.5" fill="white"/><path d="M24 17v6l7 5M24 23l-7 5" stroke="white" stroke-width="1.6"/></svg>
+      </span>
+      <span class="brand-text"><strong>城际布线</strong><small>城市通信网络布线优化系统</small></span>
+    </a>
+    <nav class="nav-groups">
+      <div class="nav-group">
+        <span class="nav-caption">工作台</span>
+        <a class="nav-link" data-route="overview" href="#/overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>系统总览</span></a>
+        <a class="nav-link" data-route="editor" href="#/editor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="m7 7 4 9m6-9-4 9M7.2 6h9.6"/></svg><span>网络图编辑</span></a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-caption">算法与方案</span>
+        <a class="nav-link" data-route="algorithm" href="#/algorithm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m0 10h16M7.5 15l3-4 3 2.5 4-6.5"/><circle cx="7.5" cy="15" r="1.4" fill="currentColor" stroke="none"/><circle cx="10.5" cy="11" r="1.4" fill="currentColor" stroke="none"/><circle cx="13.5" cy="13.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="17.5" cy="7" r="1.4" fill="currentColor" stroke="none"/></svg><span>算法可视化</span></a>
+        <a class="nav-link" data-route="comparison" href="#/comparison"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16V9m6 7V4m6 12v-5"/><path d="m5 6 5-3 5 4 4-3" opacity=".45"/></svg><span>结果与对比</span></a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-caption">数据与记录</span>
+        <a class="nav-link" data-route="history" href="#/history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 9m0-5v5h5"/><path d="M12 7v5l3.5 2"/></svg><span>历史方案</span></a>
+        <a class="nav-link" data-route="data" href="#/data"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg><span>数据管理</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="engine-line"><span class="engine-dot"></span><span>C17 计算引擎 · Mongoose 7.20</span></div>
+      <p>算法结果、步骤与快照全部来自 C 后端与 MySQL。</p>
+    </div>
+  </aside>
+  <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="关闭导航" tabindex="-1"></button>
+  <div class="main-shell">
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="btnMobileMenu" type="button" aria-label="打开导航"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="topbar-title"><span class="topbar-kicker" id="pageKicker">NETWORK PLANNING CONSOLE</span><h1 id="pageTitle">系统总览</h1></div>
+      <div class="topbar-right">
+        <span class="unit-chip">成本单位 · 万元</span>
+        <span class="status-pill" id="dbStatus" title="数据库连接状态"><span class="status-dot"></span><span id="dbStatusText">正在连接…</span></span>
+      </div>
+    </header>
+    <main id="mainContent" class="main-content" tabindex="-1">
+
+      <!-- ================= 总览 ================= -->
+      <section class="page" id="page-overview" data-page="overview" aria-labelledby="pageTitle">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-eyebrow"><i></i> MST / MSF OPTIMIZER</span>
+            <h2>让每一公里布线，<br>都有<span>最小代价</span>。</h2>
+            <p>在城市通信网络里，用 Kruskal 与 Prim 两种算法寻找最低成本骨干线路。核心计算、连通性判断与步骤生成全部运行在 C17 后端。</p>
+            <div class="hero-actions"><button class="btn btn-accent" id="heroOptimizeBtn" type="button">重新优化网络 <span aria-hidden="true">→</span></button><a class="btn btn-hero-ghost" href="#/editor">编辑网络图</a></div>
+            <div class="hero-trust"><span><b>C17</b> 原生核心</span><span><b>MySQL</b> 持久快照</span><span><b>SVG</b> 步骤回放</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 420 320" class="hero-network">
+              <defs><linearGradient id="heroLine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#69efd7"/><stop offset="1" stop-color="#8fb7ff"/></linearGradient><radialGradient id="heroHalo"><stop stop-color="#2cd2b6" stop-opacity=".28"/><stop offset="1" stop-color="#2cd2b6" stop-opacity="0"/></radialGradient></defs>
+              <circle cx="240" cy="158" r="138" fill="url(#heroHalo)"/>
+              <circle cx="240" cy="158" r="105" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="4 9"/>
+              <circle cx="240" cy="158" r="66" fill="none" stroke="rgba(255,255,255,.09)"/>
+              <g fill="none" stroke="url(#heroLine)" stroke-width="2.5" stroke-linecap="round" opacity=".9"><path d="M82 176 164 104 246 150 302 78 348 124"/><path d="M82 176 137 242 218 224 246 150 288 242 348 124"/><path d="M164 104 171 42 302 78"/><path d="M246 150 218 224"/><path d="M137 242 171 42" opacity=".38" stroke-dasharray="5 7"/></g>
+              <g fill="#0e3445" stroke="#72eed9" stroke-width="3"><circle cx="82" cy="176" r="11"/><circle cx="164" cy="104" r="11"/><circle cx="246" cy="150" r="12"/><circle cx="302" cy="78" r="11"/><circle cx="348" cy="124" r="11"/></g>
+              <g fill="#0e3445" stroke="#8eb8ff" stroke-width="2.5"><circle cx="171" cy="42" r="8"/><circle cx="137" cy="242" r="8"/><circle cx="218" cy="224" r="8"/><circle cx="288" cy="242" r="8"/></g>
+              <g fill="#8ef2e0"><circle cx="246" cy="150" r="4"/></g>
+              <g class="hero-art-label" transform="translate(30 34)"><rect width="134" height="35" rx="11" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.18)"/><circle cx="20" cy="17.5" r="4" fill="#64efd6"/><text x="34" y="22" fill="#ecfffb" font-size="12.5" font-weight="700">Kruskal × Prim</text></g>
+              <g class="hero-art-label" transform="translate(270 250)"><rect width="125" height="35" rx="11" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.18)"/><text x="16" y="22" fill="#ecfffb" font-size="12" font-weight="600">最小生成树</text><text x="83" y="22" fill="#8ef2e0" font-size="11" font-weight="800">MST</text></g>
+            </svg>
+          </div>
+        </div>
+        <div class="stat-grid" aria-label="网络关键指标">
+          <div class="stat-card"><div class="stat-icon teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></div><div class="stat-label">城市节点</div><div class="stat-value" id="statCities">—</div><div class="stat-foot" id="statCitiesFoot">数据库实时记录</div></div>
+          <div class="stat-card"><div class="stat-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="11" cy="18" r="2" fill="currentColor" stroke="none"/></svg></div><div class="stat-label">道路链路</div><div class="stat-value" id="statRoads">—</div><div class="stat-foot" id="statRoadsFoot">带正权值的无向边</div></div>
+          <div class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 11 10-4M7 13l10 4"/></svg></div><div class="stat-label">连通状态</div><div class="stat-value stat-word" id="statConnectivity">—</div><div class="stat-foot" id="statConnectivityFoot">由 C 后端 BFS 判断</div></div>
+          <div class="stat-card accent-card"><div class="stat-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9 8l4 5 3-7 4 12"/><path d="M3 21h18" opacity=".5"/></svg></div><div class="stat-label" id="statCostLabel">最近方案总成本</div><div class="stat-value"><span id="statCost">—</span><small>万元</small></div><div class="stat-foot" id="statCostFoot">尚未生成运行记录</div></div>
+        </div>
+        <div class="overview-grid">
+          <article class="card topology-card">
+            <div class="card-head"><div><span class="card-kicker">NETWORK SNAPSHOT</span><h2>网络拓扑快照</h2></div><span class="connect-badge" id="overviewConnBadge">—</span></div>
+            <div class="mini-map" id="overviewMap" aria-label="当前网络拓扑预览"></div>
+            <div class="map-caption"><span><i class="legend-dot"></i>节点颜色表示连通分量</span><span id="overviewMapCaption">—</span></div>
+          </article>
+          <article class="card latest-card">
+            <div class="card-head"><div><span class="card-kicker">LATEST PLAN</span><h2>最近方案</h2></div><a class="text-link" href="#/history">全部历史 <span aria-hidden="true">→</span></a></div>
+            <div class="latest-body" id="overviewLatest"></div>
+          </article>
+        </div>
+        <div class="quick-grid">
+          <a class="quick-card" href="#/algorithm"><span class="quick-icon teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7L7 5Z"/></svg></span><span class="quick-copy"><strong>算法可视化</strong><small>观看 Kruskal 与 Prim 的每一步</small></span><span class="quick-arrow">↗</span></a>
+          <a class="quick-card" href="#/comparison"><span class="quick-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V4m5 12v-6"/></svg></span><span class="quick-copy"><strong>结果与对比</strong><small>总成本、指标与选边差异</small></span><span class="quick-arrow">↗</span></a>
+          <a class="quick-card" href="#/history"><span class="quick-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 9m0-5v5h5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="quick-copy"><strong>历史方案</strong><small>查看不可变结果快照</small></span><span class="quick-arrow">↗</span></a>
+          <a class="quick-card" href="#/data"><span class="quick-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></span><span class="quick-copy"><strong>数据管理</strong><small>样例导入、清空与持久化状态</small></span><span class="quick-arrow">↗</span></a>
+        </div>
+      </section>
+
+      <!-- ================= 网络图编辑 ================= -->
+      <section class="page" id="page-editor" data-page="editor">
+        <div class="page-bar"><p class="page-lead">在画布中直接选择、拖动和编辑城市与道路。每次变更都通过 REST API 写入 MySQL，连通性由 C 后端重新计算。</p><div class="bar-actions"><button id="btnAddCity" class="btn btn-primary" type="button"><span aria-hidden="true">＋</span> 添加城市</button><button id="btnAddRoad" class="btn btn-secondary" type="button"><span aria-hidden="true">＋</span> 添加道路</button></div></div>
+        <div class="editor-layout">
+          <article class="card map-editor-card">
+            <div class="card-head"><div><span class="card-kicker">TOPOLOGY EDITOR</span><h2>网络拓扑画布</h2><p class="card-sub" id="editorCanvasMeta">正在读取网络图…</p></div><div class="zoom-tools" role="group" aria-label="画布缩放"><button type="button" id="btnZoomOut" class="zoom-btn" title="缩小" aria-label="缩小">−</button><span id="zoomLabel">100%</span><button type="button" id="btnZoomIn" class="zoom-btn" title="放大" aria-label="放大">＋</button><button type="button" id="btnZoomFit" class="zoom-btn wide" title="适应画布">适应</button></div></div>
+            <div class="editor-canvas-wrap" id="editorCanvasWrap">
+              <svg id="editorSvg" class="topology-svg editor-svg" viewBox="0 0 1000 640" role="img" aria-label="城市通信网络拓扑编辑画布"></svg>
+              <div class="canvas-empty" id="editorEmptyState" hidden><div class="empty-orbit">＋</div><h3>网络图还是空的</h3><p>先添加第一座城市，或者到数据管理导入样例网络。</p><button class="btn btn-primary" id="editorEmptyAdd" type="button">添加第一座城市</button></div>
+              <div class="canvas-hint">拖动节点自动保存坐标 · 拖动画布平移 · 滚轮缩放</div>
+            </div>
+            <div class="editor-foot"><div id="editorLegend" class="component-legend"></div><span class="editor-tip">无需手动保存坐标</span></div>
+          </article>
+          <aside class="card inspector-card" aria-live="polite">
+            <div class="card-head"><div><span class="card-kicker">INSPECTOR</span><h2>节点 / 道路详情</h2></div></div>
+            <div id="inspectorBody" class="inspector-body"></div>
+          </aside>
+        </div>
+        <div class="editor-tables">
+          <article class="card table-card">
+            <div class="card-head"><div><span class="card-kicker">CITY LEDGER</span><h2>城市台账</h2></div><span class="count-chip" id="cityTableCount">0 座</span><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="citySearch" type="search" placeholder="搜索名称、编码或简介" aria-label="搜索城市"></label></div>
+            <div class="table-scroll tall"><table><thead><tr><th>城市</th><th>坐标 (X, Y)</th><th>简介</th><th class="text-right">操作</th></tr></thead><tbody id="cityTableBody"></tbody></table></div>
+          </article>
+          <article class="card table-card">
+            <div class="card-head"><div><span class="card-kicker">ROAD LEDGER</span><h2>道路台账</h2></div><span class="count-chip" id="roadTableCount">0 条</span><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="roadSearch" type="search" placeholder="搜索城市、备注或成本" aria-label="搜索道路"></label></div>
+            <div class="table-scroll tall"><table><thead><tr><th>线路（无向）</th><th class="text-right">成本（万元）</th><th>备注</th><th class="text-right">操作</th></tr></thead><tbody id="roadTableBody"></tbody></table></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= 算法可视化 ================= -->
+      <section class="page" id="page-algorithm" data-page="algorithm">
+        <div class="page-bar"><p class="page-lead">这里回放的不是前端模拟动画，而是 C17 后端实际生成的每一步：初始边序、接纳、拒绝、松弛与小顶堆惰性删除均有唯一编号与原因。</p><span class="engine-badge"><span class="engine-dot"></span>C17 核心计算</span></div>
+        <div class="card algo-toolbar">
+          <div class="segmented" id="algoSegmented" role="tablist" aria-label="选择算法">
+            <button type="button" class="segment active" data-algorithm="kruskal">Kruskal <small>排序 + 并查集</small></button>
+            <button type="button" class="segment" data-algorithm="prim">Prim <small>邻接表 + 小顶堆</small></button>
+          </div>
+          <label class="inline-field"><span>Prim 起点</span><select id="algoStartSelect" aria-label="Prim 起点"></select></label>
+          <label class="inline-field"><span>播放速度</span><select id="algoSpeedSelect" aria-label="播放速度"><option value="1500">0.5× 慢速</option><option value="850" selected>1× 标准</option><option value="480">2× 快速</option><option value="240">4× 极速</option></select></label>
+          <button id="btnRunAlgorithm" class="btn btn-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7L7 5Z"/></svg><span>运行并播放</span></button>
+        </div>
+        <div class="algo-layout">
+          <article class="card algo-map-card">
+            <div class="card-head"><div><span class="card-kicker" id="algoKicker">KRUSKAL VISUALIZER</span><h2 id="algoTitle">Kruskal 算法回放</h2></div><span class="progress-chip" id="algoProgressChip">0 / 0 步</span></div>
+            <div class="algo-canvas-wrap" id="algoCanvasWrap">
+              <svg id="algoSvg" class="topology-svg algo-svg" viewBox="0 0 1000 640" role="img" aria-label="算法执行过程网络图"></svg>
+              <div class="canvas-empty algo-empty" id="algoEmptyState"><div class="empty-orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7L7 5Z"/></svg></div><h3 id="algoEmptyTitle">等待运行算法</h3><p id="algoEmptyText">选择算法与起点后，点击右上角的“运行并播放”。</p></div>
+              <div class="canvas-hint" id="algoCanvasHint">当前步骤的线路与节点高亮已同步到右侧执行日志</div>
+            </div>
+            <div class="algo-legend" aria-label="图例">
+              <span><i class="legend-line current"></i>当前考察边</span><span><i class="legend-line accepted"></i>已接纳边</span><span><i class="legend-line rejected"></i>已拒绝边</span><span><i class="legend-line candidate"></i>候选（松弛入堆）</span><span><i class="legend-node"></i>当前节点 / 已访问</span><span><i class="legend-component"></i>节点底色 = 连通分量</span>
+            </div>
+          </article>
+          <aside class="card cockpit">
+            <div class="cockpit-head"><span class="card-kicker">EXECUTION COCKPIT</span><span class="event-pill event-idle" id="algoEventPill">待播放</span></div>
+            <div class="progress-track"><div class="progress-fill" id="algoProgressFill"></div></div>
+            <div class="progress-meta"><span>步骤 <strong id="algoStepNow">—</strong> / <span id="algoStepTotal">0</span></span><span id="algoStepTypeHint">等待运行</span></div>
+            <p class="reason-text" id="algoReason">选择算法与起点，点击“运行并播放”开始查看 C 后端生成的每一步。</p>
+            <div class="metric-emphasis"><span>当前累计成本</span><strong id="algoCumulative">0.00</strong><em>万元</em></div>
+            <div class="mini-metrics"><div><span>已接纳</span><b id="algoAccepted">0</b></div><div><span>已拒绝</span><b id="algoRejected">0</b></div><div><span>连通分量</span><b id="algoComponents">—</b></div></div>
+            <div class="transport-row" role="group" aria-label="播放控制">
+              <button type="button" class="transport-btn" id="btnAlgoPrev" title="上一步" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-9 6 9 6V6Z"/></svg><span>上一步</span></button>
+              <button type="button" class="transport-btn primary" id="btnAlgoPlay" title="播放 / 暂停" aria-label="播放或暂停"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="algoPlayIcon" d="M7 5v14l11-7L7 5Z"/></svg><span id="algoPlayLabel">开始</span></button>
+              <button type="button" class="transport-btn" id="btnAlgoNext" title="下一步" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l9 6-9 6V6Z"/></svg><span>单步</span></button>
+              <button type="button" class="transport-btn" id="btnAlgoReset" title="重置回放" aria-label="重置回放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 9m0-5v5h5"/></svg><span>重置</span></button>
+            </div>
+            <div id="algoNotice" class="notice-slot"></div>
+            <p class="metric-note" id="algoMetricNote">关键操作与耗时口径会在载入算法方案后显示。</p>
+          </aside>
+        </div>
+        <div class="algo-lower-grid">
+          <article class="card steps-card">
+            <div class="card-head"><div><span class="card-kicker">EXECUTION TRACE</span><h2>执行步骤时间线</h2></div><span class="count-chip" id="stepsCountChip">0 步</span></div>
+            <div id="stepList" class="step-list"><div class="empty-inline">运行算法后，这里会列出 C 后端生成的完整步骤。</div></div>
+          </article>
+          <article class="card result-mini-card">
+            <div class="card-head"><div><span class="card-kicker">ACCEPTED EDGES</span><h2>已接纳线路</h2></div><span class="count-chip" id="algoSelectedChip">0 条</span></div>
+            <div id="algoResultBody" class="result-mini-body"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= 结果与对比 ================= -->
+      <section class="page" id="page-comparison" data-page="comparison">
+        <div class="page-bar"><p class="page-lead">同一份图数据分别运行 Kruskal 与 Prim：核对总成本与选边，比较真实耗时与有明确定义的关键操作计数。</p><div class="bar-actions"><label class="inline-field compact"><span>Prim 起点</span><select id="compareStartSelect" aria-label="对比时的 Prim 起点"></select></label><button id="btnRunComparison" class="btn btn-primary" type="button">运行一轮对比</button></div></div>
+        <div id="compareContent"><div class="card loading-panel"><span class="spinner"></span><span>正在读取最近一次同期对比…</span></div></div>
+      </section>
+
+      <!-- ================= 历史方案 ================= -->
+      <section class="page" id="page-history" data-page="history">
+        <div class="page-bar"><p class="page-lead">每次优化都新增一条运行记录与独立结果快照；即使之后修改或删除城市与道路，旧方案仍按当时的数据完整保留。</p><div class="bar-actions"><button id="btnRefreshHistory" class="btn btn-secondary" type="button">刷新记录</button></div></div>
+        <div class="card history-toolbar"><div class="filter-chips" id="historyFilters"><button type="button" class="filter-chip active" data-filter="all">全部</button><button type="button" class="filter-chip" data-filter="kruskal">Kruskal</button><button type="button" class="filter-chip" data-filter="prim">Prim</button></div><span class="count-chip" id="historyCountChip">0 条</span></div>
+        <div class="card table-card history-card"><div class="table-scroll history-scroll"><table class="history-table"><thead><tr><th>运行编号</th><th>时间</th><th>算法</th><th>图规模</th><th>结果</th><th class="text-right">成本（万元）</th><th class="text-right">耗时</th><th class="text-right">操作数</th><th class="text-right">操作</th></tr></thead><tbody id="historyTableBody"></tbody></table></div><div id="historyEmpty" class="empty-inline" hidden>还没有运行记录。到“结果与对比”或“算法可视化”运行一次优化吧。</div></div>
+      </section>
+
+      <!-- ================= 数据管理 ================= -->
+      <section class="page" id="page-data" data-page="data">
+        <div class="page-bar"><p class="page-lead">管理样例数据与持久化状态。城市、道路、运行记录和选中边快照均保存在 MySQL 的 InnoDB 表中。</p><div class="bar-actions"><button id="btnRefreshData" class="btn btn-secondary" type="button">刷新数据库状态</button></div></div>
+        <div class="card database-strip" id="databaseStrip"><div class="db-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></div><div class="db-main"><span class="card-kicker">MYSQL PERSISTENCE</span><h2 id="dbStripTitle">MySQL 已连接</h2><p id="dbStripSub">正在读取数据库信息…</p></div><div class="db-facts"><div><span>服务器版本</span><b id="dbServerVersion">—</b></div><div><span>数据库 / 字符集</span><b id="dbName">—</b></div><div><span>运行记录</span><b id="dbRunCount">—</b></div></div></div>
+        <div class="sample-grid">
+          <article class="card sample-card"><div class="sample-head"><span class="sample-badge teal">CONNECTED</span><h2>连通样例网络</h2><p>12 座城市、25 条道路，覆盖全部城市的单棵最小生成树。适合演示 Kruskal 与 Prim 动画。</p></div><div class="sample-facts"><span><b>12</b> 城市</span><span><b>25</b> 道路</span><span><b>1</b> 连通分量</span></div><button class="btn btn-primary load-sample-btn" data-kind="connected" type="button">导入连通样例</button></article>
+          <article class="card sample-card"><div class="sample-head"><span class="sample-badge amber">DISCONNECTED</span><h2>非连通测试网络</h2><p>10 座城市被分成 2 个连通分量，用于验证“不存在覆盖全部城市的单棵最小生成树”和最小生成森林。</p></div><div class="sample-facts"><span><b>10</b> 城市</span><span><b>12</b> 道路</span><span><b>2</b> 连通分量</span></div><button class="btn btn-secondary load-sample-btn" data-kind="disconnected" type="button">导入非连通样例</button></article>
+        </div>
+        <div class="card danger-zone"><div><span class="card-kicker">MAINTENANCE</span><h2>重置与清空</h2><p>恢复初始样例会同时清空历史；只导入样例则只替换当前图，历史快照仍保留。任何破坏性操作都需要在弹窗中再次确认。</p></div><div class="danger-actions"><button id="btnAdminReset" class="btn btn-amber" type="button">恢复初始演示数据</button><button id="btnAdminClear" class="btn btn-danger-ghost" type="button">清空全部数据</button></div></div>
+        <div class="data-tables">
+          <article class="card table-card"><div class="card-head"><div><span class="card-kicker">TABLE · CITIES</span><h2>数据库中的城市记录</h2></div><span class="count-chip" id="dataCityCount">0 行</span></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>编码</th><th>名称</th><th>X</th><th>Y</th><th>简介</th></tr></thead><tbody id="dataCityTableBody"></tbody></table></div></article>
+          <article class="card table-card"><div class="card-head"><div><span class="card-kicker">TABLE · ROADS</span><h2>数据库中的道路记录</h2></div><span class="count-chip" id="dataRoadCount">0 行</span></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>起点</th><th>终点</th><th class="text-right">成本（万元）</th><th>备注</th></tr></thead><tbody id="dataRoadTableBody"></tbody></table></div></article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ================= 弹窗 ================= -->
+<dialog class="dialog dialog-form" id="cityDialog" aria-labelledby="cityDialogTitle">
+  <form id="cityForm" novalidate>
+    <div class="dialog-head"><div><span class="card-kicker">CITY NODE</span><h2 id="cityDialogTitle">添加城市</h2><p class="dialog-sub" id="cityDialogSub">城市编码与名称都必须在当前图中唯一。</p></div><button type="button" class="icon-btn dialog-close" data-close-dialog="cityDialog" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="form-grid">
+      <label class="field"><span>城市编码 <small>唯一 · 2–16 位</small></span><input id="cityCode" maxlength="16" placeholder="如 QDA" autocomplete="off" required></label>
+      <label class="field"><span>城市名称 <small>唯一</small></span><input id="cityName" maxlength="80" placeholder="如 青岛" autocomplete="off" required></label>
+      <label class="field"><span>横坐标 X <small>0–1000</small></span><input id="cityX" type="number" step="0.01" min="0" max="1000" placeholder="500" required></label>
+      <label class="field"><span>纵坐标 Y <small>0–640</small></span><input id="cityY" type="number" step="0.01" min="0" max="640" placeholder="300" required></label>
+      <label class="field field-full"><span>城市简介 <small>最多 500 字</small></span><textarea id="cityDescription" rows="3" maxlength="500" placeholder="填写节点定位、业务角色或备注…"></textarea></label>
+    </div>
+    <p class="form-error" id="cityFormError" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="btn btn-secondary" data-close-dialog="cityDialog">取消</button><button type="submit" id="citySubmit" class="btn btn-primary">保存城市</button></div>
+  </form>
+</dialog>
+
+<dialog class="dialog dialog-form" id="roadDialog" aria-labelledby="roadDialogTitle">
+  <form id="roadForm" novalidate>
+    <div class="dialog-head"><div><span class="card-kicker">UNDIRECTED ROAD</span><h2 id="roadDialogTitle">添加道路</h2><p class="dialog-sub">道路为带正权值的无向边，同一无序城市对只允许一条道路。</p></div><button type="button" class="icon-btn dialog-close" data-close-dialog="roadDialog" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="form-grid">
+      <label class="field"><span>起点城市</span><select id="roadCityA" required></select></label>
+      <label class="field"><span>终点城市</span><select id="roadCityB" required></select></label>
+      <label class="field"><span>建设成本 <small>万元 · 大于 0</small></span><input id="roadCost" type="number" step="0.01" min="0.01" placeholder="例如 35.00" required></label>
+      <label class="field"><span>备注 <small>最多 255 字</small></span><input id="roadNote" maxlength="255" placeholder="如 主干线 / 备用路由"></label>
+    </div>
+    <p class="form-error" id="roadFormError" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="btn btn-secondary" data-close-dialog="roadDialog">取消</button><button type="submit" id="roadSubmit" class="btn btn-primary">保存道路</button></div>
+  </form>
+</dialog>
+
+<dialog class="dialog dialog-confirm" id="confirmDialog" aria-labelledby="confirmTitle">
+  <div class="confirm-mark" id="confirmMark" aria-hidden="true">!</div>
+  <span class="card-kicker">PLEASE CONFIRM</span>
+  <h2 id="confirmTitle">确认操作</h2>
+  <p id="confirmMessage"></p>
+  <div class="dialog-actions"><button type="button" class="btn btn-secondary" id="confirmCancel">取消</button><button type="button" class="btn btn-danger" id="confirmOk">确认</button></div>
+</dialog>
+
+<dialog class="dialog dialog-wide" id="runDialog" aria-labelledby="runDialogTitle">
+  <div class="dialog-head"><div><span class="card-kicker">IMMUTABLE RUN SNAPSHOT</span><h2 id="runDialogTitle">历史方案快照</h2><p class="dialog-sub" id="runDialogSub"></p></div><button type="button" class="icon-btn dialog-close" data-close-dialog="runDialog" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div id="runDialogBody" class="run-dialog-body"></div>
+</dialog>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="false"></div>
+<div class="fatal-overlay" id="fatalOverlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="fatalTitle">
+  <div class="fatal-card">
+    <div class="fatal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4.5M12 16.5v.3"/></svg></div>
+    <span class="card-kicker" id="fatalKicker">SYSTEM CHECK</span>
+    <h2 id="fatalTitle">系统暂时不可用</h2>
+    <p id="fatalMessage"></p>
+    <div class="fatal-help" id="fatalHelp"></div>
+    <button class="btn btn-primary" id="fatalRetry" type="button">重新检查连接</button>
+  </div>
+</div>
+<noscript><div class="noscript">本系统需要启用 JavaScript 才能显示交互式网络图与算法可视化。请启用后重新加载页面。</div></noscript>
+<script src="/app.js" defer></script>
+</body>
+</html>
