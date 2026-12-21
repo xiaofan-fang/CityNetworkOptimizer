@@ -158,8 +158,8 @@
     $('fatalKicker').textContent = isDb ? 'DATABASE CHECK' : 'SYSTEM CHECK';
     $('fatalMessage').textContent = (err && err.message) || '系统遇到未知问题，请检查服务日志。';
     $('fatalHelp').textContent = isDb
-      ? '请按以下顺序检查：\n1. Windows 服务 MySQL96 是否正在运行；\n2. config.ini 的主机、端口、库名、用户名和密码是否正确；\n3. 是否已执行 database/schema.sql 与 database/seed.sql；\n4. 修复后点击下方“重新检查连接”。'
-      : '请确认 build\\citywire_server.exe 已启动，再点击“重新检查连接”。\n可以在项目根目录运行 scripts\\run.ps1，或查看 build\\server_stdout.log / server_stderr.log 中的启动日志。';
+      ? '请按以下顺序检查：\n1. MySQL 服务是否正在运行（本机服务名 MySQL96）；\n2. 环境变量 CITYWIRE_DB_HOST / PORT / NAME / USER / PASSWORD 是否指向正确的数据库连接；\n3. 未设置环境变量时，检查项目根目录 config.ini 的 [database] 段（host/port/name/user/password）；\n4. 是否已执行 database/schema.sql 与 database/seed.sql；\n5. 修复后点击下方“重新检查连接”。'
+      : '请确认 citywire_server 后端已启动（在 CLion 中 Run citywire_server），再点击“重新检查连接”。\n若用命令行，可查看 Run 控制台的启动日志。';
     $('fatalOverlay').hidden = false;
   }
   function hideFatalOverlay() { $('fatalOverlay').hidden = true; }
@@ -378,7 +378,7 @@
         h('div', { class: 'empty-orbit', html: '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18 9 8l4 5 3-7 4 12"/><path d="M3 21h18"/></svg>' }),
         h('h3', { text: '还没有布线方案' }),
         h('p', { text: '对当前网络运行一次优化，C17 后端会生成完整方案、动画步骤与 MySQL 快照。' }),
-        h('button', { class: 'btn btn-primary btn-sm', type: 'button', onclick: () => quickOptimize($('heroOptimizeBtn')) }, '立即优化网络')
+        h('button', { class: 'btn btn-primary btn-sm', type: 'button', onclick: () => quickOptimize($('heroOptimizeBtn')) }, '运行并比较两种算法')
       ));
       return;
     }
@@ -402,7 +402,7 @@
       if (s.graph_fingerprint !== fp) { item.appendChild(h('div', { class: 'stale-hint', text: '此记录基于旧图数据，是保留的历史快照。' })); staleShown = true; }
       box.appendChild(item);
     });
-    if (staleShown) box.appendChild(h('div', { class: 'stale-hint', text: '当前网络图已修改。点击“重新优化网络”即可得到同期的新方案；旧记录继续保留在历史中。' }));
+    if (staleShown) box.appendChild(h('div', { class: 'stale-hint', text: '当前网络图已修改。点击“运行并比较两种算法”即可得到同期的新方案；旧记录继续保留在历史中。' }));
   }
 
   function renderOverview() {
@@ -434,7 +434,7 @@
       costLabel.textContent = newest.result_kind === 'msf' ? '最近森林总成本' : '最近方案总成本';
       costFoot.textContent = algorithmLabel(newest.algorithm) + ' · ' + newest.selected_count + ' 条线路 · 运行 #' + newest.id + (newest.graph_fingerprint === stats.fingerprint ? '' : ' · 图已变更');
     } else {
-      costEl.textContent = '—'; costLabel.textContent = '最近方案总成本'; costFoot.textContent = '尚未生成运行记录 · 点击“重新优化网络”开始';
+      costEl.textContent = '—'; costLabel.textContent = '最近方案总成本'; costFoot.textContent = '尚未生成运行记录 · 点击“运行并比较两种算法”开始';
     }
     renderOverviewMap();
     renderOverviewLatest();
@@ -480,7 +480,7 @@
     if (button && button.dataset.busy === '1') return;
     if (button) button.dataset.busy = '1';
     try {
-      await withButtonBusy(button, '正在重新优化…', async () => {
+      await withButtonBusy(button, '正在运行并比较…', async () => {
         const body = { algorithm: 'both' };
         if (state.algo.startCityId) body.start_city_id = state.algo.startCityId;
         const data = await apiJson('/api/optimize', 'POST', body);
@@ -492,11 +492,11 @@
         if (last) state.overviewHighlight = { id: last.run_id, result: last.result };
         if (entries.length >= 2) {
           const a = entries.find((x) => x.result.algorithm === 'kruskal'), b = entries.find((x) => x.result.algorithm === 'prim');
-          if (a && b) toast('重新优化完成：Kruskal 与 Prim 总成本均为 ' + fmtCost(a.result.total_cost) + ' 万元（' + a.result.selected_count + ' 条线路）。', 'success', 5200);
+          if (a && b) toast('优化与对比完成：Kruskal 与 Prim 总成本均为 ' + fmtCost(a.result.total_cost) + ' 万元（' + a.result.selected_count + ' 条线路）。', 'success', 5200);
         } else if (last) toast('优化完成：总成本 ' + fmtCost(last.result.total_cost) + ' 万元。', 'success');
         if (state.route === 'overview') renderOverview(); else await handleRoute();
       });
-    } catch (err) { handleActionError(err, '重新优化失败'); }
+    } catch (err) { handleActionError(err, '运行并比较失败'); }
     finally { if (button) button.dataset.busy = '0'; }
   }
 

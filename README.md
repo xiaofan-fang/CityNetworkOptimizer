@@ -22,7 +22,12 @@
    - 点红色方块 Stop 结束，或在 Run 工具窗口停止。
 5. 如果 8080 已被占用，程序会自动尝试 8081、8082……，以控制台中的 `[服务] 已监听：…` 为准。
 
-**前提**：MySQL 服务 **MySQL96** 必须正在运行。连接配置在根目录的 **config.ini**（数据库 citywire，应用账号 citywire_app，本机已配置好；不要提交/外发 config.ini）。如需重建数据库，管理员执行 database/schema.sql 与 database/seed.sql，并把应用账号密码写入 config.ini。
+**前提**：MySQL 服务 **MySQL96** 必须正在运行。数据库连接按以下优先级读取：
+
+1. 系统环境变量 **CITYWIRE_DB_HOST / CITYWIRE_DB_PORT / CITYWIRE_DB_NAME / CITYWIRE_DB_USER / CITYWIRE_DB_PASSWORD**（任意已设置项优先于文件）；
+2. 根目录 **config.ini** 的 [database] 段（本机当前使用 MySQL 的 root 账号，密码仅在本机该被忽略的文件中；请不要提交/外发 config.ini）。
+
+如需重建数据库，管理员执行 database/schema.sql 与 database/seed.sql，并把账号密码写入 config.ini（格式见 config.example.ini）。
 
 ## 二、目录说明（CLion 里只保留工程内容）
 
