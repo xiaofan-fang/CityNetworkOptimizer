@@ -3,14 +3,14 @@
 > 青岛理工大学 · 网络空间安全 · 《数据结构与算法分析课程设计》  
 > 小组成员：房长坤、邱昊
 
-基于最小生成树的城市通信网络布线优化系统。C17 后端实现 Kruskal、Prim、连通分量与最小生成森林，并通过 MySQL Connector/C 持久化；前端为原生 HTML / CSS / JavaScript / SVG。项目通过 CMake 配置，可直接用 CLion 打开本目录运行。
+基于最小生成树的城市通信网络布线优化系统。C17 后端实现 Kruskal、Prim、连通分量与最小生成森林，并通过 MySQL Connector/C 持久化；前端为原生 HTML / CSS / JavaScript / SVG，算法可视化右栏同步展示核心代码并对当前执行行做单步高亮。项目通过 CMake 配置，可直接用 CLion 打开本目录运行。
 
 > GitHub 仓库：https://github.com/xiaofan-fang/CityNetworkOptimizer  
 > main 分支仅保留 CLion 工程本体；课程设计报告、截图、测试资料在 report 分支的 docs/ 目录。
 
 ## 一、用 CLion 打开并运行（答辩推荐）
 
-1. 启动 CLion 2026.1。
+1. 启动 CLion 2026.2。
 2. 选择 **File → Open**，选中本项目的 **CityNetworkOptimizer** 文件夹（本 README 所在目录），以 CMake 项目打开。
 3. 等待 CLion 完成 CMake 同步（Project 树出现 `citywire_server`、`citywire_tests`、`citywire_bench` 等目标）。
    - 工具链：CLion 2026.2 自带的 **MinGW GCC 15.2（x64）+ Ninja**，或 Visual Studio 的 MSVC（x64）+ Ninja，均可。

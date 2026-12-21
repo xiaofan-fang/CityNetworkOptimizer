@@ -123,7 +123,7 @@
 
       <!-- ================= 算法可视化 ================= -->
       <section class="page" id="page-algorithm" data-page="algorithm">
-        <div class="page-bar"><p class="page-lead">这里回放的不是前端模拟动画，而是 C17 后端实际生成的每一步：初始边序、接纳、拒绝、松弛与小顶堆惰性删除均有唯一编号与原因。</p><span class="engine-badge"><span class="engine-dot"></span>C17 核心计算</span></div>
+        <div class="page-bar"><p class="page-lead">回放由 C17 后端实际生成的每一步；右侧同步显示算法核心代码，当前执行行会随单步／播放逐行高亮，图中同步着色当前边与候选边。</p><span class="engine-badge"><span class="engine-dot"></span>C17 核心计算</span></div>
         <div class="card algo-toolbar">
           <div class="segmented" id="algoSegmented" role="tablist" aria-label="选择算法">
             <button type="button" class="segment active" data-algorithm="kruskal">Kruskal <small>排序 + 并查集</small></button>
@@ -139,19 +139,25 @@
             <div class="algo-canvas-wrap" id="algoCanvasWrap">
               <svg id="algoSvg" class="topology-svg algo-svg" viewBox="0 0 1000 640" role="img" aria-label="算法执行过程网络图"></svg>
               <div class="canvas-empty algo-empty" id="algoEmptyState"><div class="empty-orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7L7 5Z"/></svg></div><h3 id="algoEmptyTitle">等待运行算法</h3><p id="algoEmptyText">选择算法与起点后，点击右上角的“运行并播放”。</p></div>
-              <div class="canvas-hint" id="algoCanvasHint">当前步骤的线路与节点高亮已同步到右侧执行日志</div>
+              <div class="canvas-hint" id="algoCanvasHint">当前步骤的线路与节点高亮已同步到右侧代码当前行</div>
             </div>
             <div class="algo-legend" aria-label="图例">
               <span><i class="legend-line current"></i>当前考察边</span><span><i class="legend-line accepted"></i>已接纳边</span><span><i class="legend-line rejected"></i>已拒绝边</span><span><i class="legend-line candidate"></i>候选（松弛入堆）</span><span><i class="legend-node"></i>当前节点 / 已访问</span><span><i class="legend-component"></i>节点底色 = 连通分量</span>
             </div>
           </article>
-          <aside class="card cockpit">
-            <div class="cockpit-head"><span class="card-kicker">EXECUTION COCKPIT</span><span class="event-pill event-idle" id="algoEventPill">待播放</span></div>
+          <aside class="card cockpit code-cockpit">
+            <div class="cockpit-head">
+              <div><h2 id="algoCodeHeading">Kruskal 核心代码</h2></div>
+              <span class="event-pill event-idle" id="algoEventPill">待播放</span>
+            </div>
             <div class="progress-track"><div class="progress-fill" id="algoProgressFill"></div></div>
             <div class="progress-meta"><span>步骤 <strong id="algoStepNow">—</strong> / <span id="algoStepTotal">0</span></span><span id="algoStepTypeHint">等待运行</span></div>
+            <div class="code-window">
+              <div class="code-window-head"><span class="code-lang">C</span><span id="algoCodeSub">核心逻辑示意 · 对应 algorithms.c</span><span class="code-file">algorithms.c</span></div>
+              <ol class="code-lines" id="algoCodeLines" aria-label="算法核心代码，高亮当前执行行"></ol>
+            </div>
             <p class="reason-text" id="algoReason">选择算法与起点，点击“运行并播放”开始查看 C 后端生成的每一步。</p>
-            <div class="metric-emphasis"><span>当前累计成本</span><strong id="algoCumulative">0.00</strong><em>万元</em></div>
-            <div class="mini-metrics"><div><span>已接纳</span><b id="algoAccepted">0</b></div><div><span>已拒绝</span><b id="algoRejected">0</b></div><div><span>连通分量</span><b id="algoComponents">—</b></div></div>
+            <div class="code-stats"><span>累计 <b id="algoCumulative">0.00</b> 万元</span><span>已接纳 <b id="algoAccepted">0</b></span><span>已拒绝 <b id="algoRejected">0</b></span><span>分量 <b id="algoComponents">—</b></span></div>
             <div class="transport-row" role="group" aria-label="播放控制">
               <button type="button" class="transport-btn" id="btnAlgoPrev" title="上一步" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-9 6 9 6V6Z"/></svg><span>上一步</span></button>
               <button type="button" class="transport-btn primary" id="btnAlgoPlay" title="播放 / 暂停" aria-label="播放或暂停"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="algoPlayIcon" d="M7 5v14l11-7L7 5Z"/></svg><span id="algoPlayLabel">开始</span></button>
