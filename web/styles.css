@@ -806,3 +806,15 @@ body { background: #f3f6f8; }
 @media (max-width: 510px) {
   .code-line { font-size: 10.5px; }
 }
+
+
+/* Syntax colours for the code step debugger */
+.code-line .tok-comment { color: #7798a8; font-style: italic; }
+.code-line .tok-kw { color: #70e0ce; font-weight: 700; }
+.code-line .tok-type { color: #93bdf4; }
+.code-line .tok-fn { color: #ffd283; }
+.code-line .tok-num { color: #f4a77f; }
+.code-line.active .tok-comment { color: #9fc3c4; }
+.code-line.active .tok-kw { color: #8ff2e1; }
+.code-line.active .tok-type { color: #b5d5ff; }
+.code-line.active .tok-fn { color: #ffe0a6; }
