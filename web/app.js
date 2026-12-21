@@ -944,6 +944,32 @@
       ? '关键操作 = 邻接表扫描 + 小顶堆 Push/Pop + 成功松弛。'
       : '关键操作 = 边排序比较 + 并查集 Find 调用 + 边考察。') + ' ' + common;
   }
+  const CODE_KEYWORDS = new Set(['void', 'const', 'int', 'for', 'if', 'else', 'while', 'continue', 'break', 'return', 'struct', 'unsigned', 'long']);
+  const CODE_TYPES = new Set(['Graph', 'AlgoResult', 'Edge', 'HeapItem']);
+
+  function appendCodeTokens(parent, text) {
+    // Tiny offline C-like highlighter for the two teaching snippets above.
+    const re = /(\/\*.*?\*\/|\/\/.*$)|([A-Za-z_][A-Za-z0-9_]*)|(\d+(?:\.\d+)?)/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (m[1]) parent.appendChild(h('span', { class: 'tok-comment', text: m[1] }));
+      else if (m[2]) {
+        const word = m[2], after = text[re.lastIndex];
+        let cls = '';
+        if (CODE_KEYWORDS.has(word)) cls = 'tok-kw';
+        else if (CODE_TYPES.has(word) || word === 'INF' || word === 'NULL') cls = 'tok-type';
+        else if (after === '(') cls = 'tok-fn';
+        if (cls) parent.appendChild(h('span', { class: cls, text: word }));
+        else parent.appendChild(document.createTextNode(word));
+      } else {
+        parent.appendChild(h('span', { class: 'tok-num', text: m[3] }));
+      }
+      last = re.lastIndex;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   function buildAlgoCode(algorithm) {
     const cfg = ALGO_CODE[algorithm] || ALGO_CODE.kruskal;
     setText('algoCodeHeading', cfg.heading);
@@ -951,9 +977,11 @@
     const list = $('algoCodeLines'); if (!list) return;
     clear(list);
     cfg.lines.forEach((line, i) => {
+      const code = h('code', { class: 'code-text' });
+      appendCodeTokens(code, line);
       list.appendChild(h('li', { class: 'code-line', dataset: { line: String(i + 1) } },
         h('span', { class: 'code-no', text: String(i + 1) }),
-        h('code', { class: 'code-text', text: line })));
+        code));
     });
     list.dataset.algorithm = algorithm;
   }
