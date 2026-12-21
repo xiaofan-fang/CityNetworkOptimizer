@@ -1,0 +1,9 @@
+Test project D:/dsh_project/数据结构课程设计/CityNetworkOptimizer/build
+    Start 1: citywire_core_tests
+1/2 Test #1: citywire_core_tests ..............   Passed    0.02 sec
+    Start 2: citywire_api_integration
+2/2 Test #2: citywire_api_integration .........   Passed    2.54 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   2.57 sec

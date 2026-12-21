@@ -1,0 +1,11 @@
+性能基准环境（2026-12-21）
+操作系统：Windows 11 家庭版 中文版 10.0.26200 64 位
+CPU：AMD Ryzen 9 8945HX with Radeon Graphics，16 核 / 32 逻辑处理器
+内存：31.8 GB
+编译器：MSVC 19.51.36260.0（Visual Studio 2026 Community）
+构建：CMake 4.3.1-msvc1，Ninja 1.13.2，C17，Release
+MySQL：9.6.0 Community；MySQL Connector/C 9.6
+Mongoose：7.20
+绘图：Anaconda Python 3.11 + matplotlib 3.11.0（仅生成图表，不参与计时）
+基准程序：build/citywire_bench.exe；7 次重复 × 10 个规模；每规模热身；交替起始算法；关闭步骤采集；中位数。
+原始数据：docs/performance/benchmark_raw.csv（70 行）

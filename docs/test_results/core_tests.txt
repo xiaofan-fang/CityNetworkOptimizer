@@ -1,0 +1,3 @@
+﻿  random coverage: connected=75 disconnected=15 brute_checked=47
+CITYWIRE C CORE TESTS: PASS (31097 checks, 0 failures, 6.205 ms)
+  covered: DSU, min-heap, graph validation, adjacency, components, classic MST, empty/single/disconnected/equal-weight, random cross-validation, snapshot independence

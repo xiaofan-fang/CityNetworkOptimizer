@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box} html,body{margin:0;width:1680px;height:1010px;background:#f4f8fa;color:#153345;font-family:"Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page{width:1680px;height:1010px;position:relative;overflow:hidden;padding:30px 44px 0}
+header .eyebrow{font-size:13px;letter-spacing:.16em;color:#0b8c78;font-weight:800;margin-bottom:4px} header h1{font-size:35px;line-height:1.25;margin:0;font-weight:800;letter-spacing:.01em} header p{margin:5px 0 0;font-size:16px;color:#607d8c}
+.entity{position:absolute;z-index:2;border-radius:17px;background:white;border:2px solid #d7e4ea;box-shadow:0 11px 23px rgba(18,51,70,.08);overflow:hidden}
+.entity .head{padding:11px 14px 9px;border-bottom:1px solid #e5edf1;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.entity .head h2{margin:0;font-size:21px;font-weight:800;line-height:1.2;letter-spacing:.01em}.entity .head h2 small{display:block;font-size:11px;letter-spacing:.07em;color:#7d95a0;font-weight:700;margin-top:3px}.entity .head .en{font-size:12px;font-weight:650;color:#7d949f;padding-top:2px;text-align:right;line-height:1.5}
+.entity .body{padding:8px 13px 11px}.field{display:flex;align-items:flex-start;gap:7px;font-size:13.0px;line-height:1.55;color:#385665;padding:2px 0}.field .badge{flex:0 0 auto;display:inline-block;font-size:9.5px;line-height:1.55;border-radius:5px;padding:1px 4px;font-weight:800;letter-spacing:.02em;margin-top:2px}.badge.pk{background:#fff0cf;color:#8a5a0a;border:1px solid #eccf96}.badge.fk{background:#e4f4f1;color:#087162;border:1px solid #b9e2da}.badge.uk{background:#eaf1ff;color:#2c58b0;border:1px solid #c8d9f6}.badge.ck{background:#f2eefb;color:#6447a5;border:1px solid #d9ccf1}.badge.json{background:#fdeee8;color:#9a4b22;border:1px solid #f0c8b6}
+.field code{font-family:"Cascadia Mono","Consolas",monospace;font-size:12.4px;color:#254c5d;background:#f4f8fa;border-radius:4px;padding:0 3px}.field em{font-style:normal;color:#8194a0;font-size:12px}.field b{color:#1d4454;font-weight:750}
+.cities{left:44px;top:128px;width:348px;height:305px}.cities{border-color:#bcd1f2;background:linear-gradient(160deg,#fbfdff,#f3f7ff)}.cities .head{background:rgba(236,243,255,.6)}.cities .head h2{color:#2d579f}
+.roads{left:44px;top:546px;width:348px;height:340px}.roads{border-color:#bce2da;background:linear-gradient(160deg,#fcffff,#f2faf8)}.roads .head{background:rgba(233,248,244,.7)}.roads .head h2{color:#0b7466}
+.runs{left:568px;top:167px;width:476px;height:459px}.runs{border-color:#efd9ad;background:linear-gradient(160deg,#fffefb,#fff8ea)}.runs .head{background:rgba(255,244,222,.65)}.runs .head h2{color:#885a16}
+.components{left:1212px;top:102px;width:420px;height:227px}.components{border-color:#d7c9ef;background:linear-gradient(160deg,#fdfcff,#f7f3fd)}.components .head{background:rgba(242,237,253,.7)}.components .head h2{color:#6446a3}
+.edges{left:1212px;top:464px;width:420px;height:350px}.edges{border-color:#d7c9ef;background:linear-gradient(160deg,#fdfcff,#f7f3fd)}.edges .head{background:rgba(242,237,253,.7)}.edges .head h2{color:#6446a3}
+.connector-layer{position:absolute;inset:0;z-index:1;pointer-events:none}.connector-layer text{font-family:"Microsoft YaHei",sans-serif;font-size:13px;fill:#476a7a;font-weight:650}.connector-layer text.small{font-size:11.5px;fill:#7d939e;font-weight:500}.connector-layer path,.connector-layer line{fill:none;stroke:#6b8797;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.connector-layer .arrow{stroke:#0b9a85;stroke-width:2.7}.connector-layer .amber{stroke:#c18a34}.connector-layer .violet{stroke:#8a6ac4}
+.callout{position:absolute;left:44px;top:902px;width:1592px;min-height:64px;border-radius:13px;border:1px dashed #b9ced9;background:#f8fbfd;padding:11px 16px;display:flex;align-items:center;gap:12px;z-index:3;color:#527080;font-size:14px;line-height:1.65}.callout b{color:#173f50}.callout .pill{flex:0 0 auto;border-radius:8px;background:#e3f5f0;color:#087060;padding:5px 9px;font-weight:750;font-size:12px;border:1px solid #bee6dd}
+.legend{position:absolute;right:44px;top:79px;display:flex;gap:9px;align-items:center;font-size:11.5px;color:#7a919d;z-index:3}.legend i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:4px}.legend span{display:inline-flex;align-items:center}.legend .b{background:#3e70d4}.legend .g{background:#0b9883}.legend .a{background:#d59534}.legend .v{background:#8a68c4}
+</style></head><body><div class="page">
+<header><div class="eyebrow">ENTITY–RELATIONSHIP MODEL · MySQL 8.0+ / InnoDB / utf8mb4</div><h1>数据库 E-R 图：城市与道路是当前状态，运行与快照是不可变历史</h1><p>5 张表 · 5 个外键 · 4 个唯一约束 · 13 个 CHECK 约束；主键、级联删除、置空规则与快照解耦共同保证一致性。</p></header>
+<div class="legend"><span><i class="b"></i>基础网络</span><span><i class="g"></i>拓扑约束</span><span><i class="a"></i>优化运行</span><span><i class="v"></i>历史快照</span></div>
+<svg class="connector-layer" width="1680" height="1010" viewBox="0 0 1680 1010">
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 8 4.5 0 9" fill="none" stroke="#6b8797" stroke-width="1.8"/></marker><marker id="arrT" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 8 4.5 0 9" fill="none" stroke="#0b9a85" stroke-width="1.8"/></marker><marker id="arrA" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 8 4.5 0 9" fill="none" stroke="#c18a34" stroke-width="1.8"/></marker></defs>
+<!-- cities to optimization_runs: start_city_id -->
+<path class="arrow" d="M392 235 C445 235 500 256 566 283" marker-end="url(#arrT)"/>
+<text x="402" y="207">start_city_id</text><text x="402" y="223" class="small">0..1 ─── 0..N</text><text x="402" y="238" class="small">ON DELETE SET NULL</text>
+<!-- cities to roads two FKs -->
+<path d="M110 433 C110 472 110 500 110 543" marker-end="url(#arr)"/><text x="122" y="476">city_a_id · 1 : N</text><text x="122" y="493" class="small">ON DELETE CASCADE</text>
+<path d="M302 433 C302 472 302 500 302 543" marker-end="url(#arr)"/><text x="314" y="476">city_b_id · 1 : N</text><text x="314" y="493" class="small">ON DELETE CASCADE</text>
+<!-- runs to components -->
+<path class="arrow amber" d="M1044 225 C1096 204 1144 187 1208 169" marker-end="url(#arrA)"/><text x="1050" y="196">1 : N</text><text x="1050" y="213" class="small">run_id → CASCADE</text>
+<!-- runs to edges -->
+<path class="arrow amber" d="M1044 475 C1094 506 1146 546 1208 584" marker-end="url(#arrA)"/><text x="1052" y="495">1 : N</text><text x="1052" y="512" class="small">run_id → CASCADE</text>
+</svg>
+<section class="entity cities"><div class="head"><h2>cities<small>当前城市节点</small></h2><span class="en">InnoDB · utf8mb4</span></div><div class="body">
+<div class="field"><span class="badge pk">PK</span><span><code>id</code> BIGINT UNSIGNED AUTO_INCREMENT</span></div>
+<div class="field"><span class="badge uk">UK</span><span><code>code</code> VARCHAR(16) <b>唯一城市编码</b> · <code>name</code> VARCHAR(80) <b>唯一名称</b></span></div>
+<div class="field"><span class="badge ck">CK</span><span><code>x_coord</code>, <code>y_coord</code> DECIMAL(9,2) · X∈[0,1000] · Y∈[0,640]</span></div>
+<div class="field"><span class="badge"> </span><span><code>description</code> VARCHAR(500) · <code>created_at</code> / <code>updated_at</code> DATETIME(6)</span></div>
+</div></section>
+<section class="entity roads"><div class="head"><h2>roads<small>带正权值的无向道路</small></h2><span class="en">当前网络边</span></div><div class="body">
+<div class="field"><span class="badge pk">PK</span><span><code>id</code> BIGINT UNSIGNED · <span class="badge fk">FK</span> <code>city_a_id</code> → cities.id</span></div>
+<div class="field"><span class="badge fk">FK</span><span><code>city_b_id</code> → cities.id · <small>两端均 ON DELETE CASCADE</small></span></div>
+<div class="field"><span class="badge uk">UK</span><span>(<code>city_a_id</code>, <code>city_b_id</code>) · <span class="badge ck">CK</span> <code>city_a_id</code> &lt; <code>city_b_id</code></span></div>
+<div class="field"><span class="badge ck">CK</span><span><code>cost</code> DECIMAL(18,2) &gt; 0 · <code>note</code> VARCHAR(255)</span></div>
+<div class="field"><span class="badge"> </span><span><code>created_at</code> / <code>updated_at</code> DATETIME(6)</span></div>
+<div class="field"><span class="badge">↘</span><span><em>删除城市时关联道路在同一事务中清理；历史快照不随动。</em></span></div>
+</div></section>
+<section class="entity runs"><div class="head"><h2>optimization_runs<small>每次优化运行 + 完整结果快照</small></h2><span class="en">历史入口</span></div><div class="body">
+<div class="field"><span class="badge pk">PK</span><span><code>id</code> BIGINT UNSIGNED AUTO_INCREMENT</span></div>
+<div class="field"><span class="badge fk">FK</span><span><code>start_city_id</code> → cities.id · <b>ON DELETE SET NULL</b></span></div>
+<div class="field"><span class="badge"> </span><span><code>start_city_name</code> · <code>algorithm</code> ENUM('kruskal','prim') · <code>graph_fingerprint</code></span></div>
+<div class="field"><span class="badge"> </span><span><code>city_count</code>, <code>road_count</code>, <code>connected</code>, <code>component_count</code>, <code>selected_count</code></span></div>
+<div class="field"><span class="badge"> </span><span><code>total_cost</code> DECIMAL(18,2) · <code>elapsed_ns</code> · <code>operation_count</code> · <code>comparison_count</code></span></div>
+<div class="field"><span class="badge json">JSON</span><span><code>result_json</code>：图快照、选中边、分量汇总、后端步骤；<code>message</code></span></div>
+<div class="field"><span class="badge"> </span><span><code>created_at</code> DATETIME(6) · INDEX(created_at), INDEX(algorithm, created_at)</span></div>
+</div></section>
+<section class="entity components"><div class="head"><h2>run_components<small>各连通分量成本汇总</small></h2><span class="en">快照 · 1:N</span></div><div class="body">
+<div class="field"><span class="badge pk">PK</span><span>(<code>run_id</code>, <code>component_no</code>) · <span class="badge fk">FK</span> <code>run_id</code> → optimization_runs.id</span></div>
+<div class="field"><span class="badge fk">FK</span><span>ON DELETE CASCADE · 分量成本查询无需扫描 JSON</span></div>
+<div class="field"><span class="badge"> </span><span><code>city_count</code> · <code>edge_count</code> · <code>total_cost</code> DECIMAL(18,2)</span></div>
+</div></section>
+<section class="entity edges"><div class="head"><h2>run_edges<small>选中边快照 · 与当前道路解耦</small></h2><span class="en">快照 · 1:N</span></div><div class="body">
+<div class="field"><span class="badge pk">PK</span><span><code>id</code> · <span class="badge fk">FK</span> <code>run_id</code> → optimization_runs.id · ON DELETE CASCADE</span></div>
+<div class="field"><span class="badge uk">UK</span><span>(<code>run_id</code>, <code>selection_order</code>) · 唯一选择顺序</span></div>
+<div class="field"><span class="badge"> </span><span><code>edge_index</code> · <code>road_id_snapshot</code> · <code>component_no</code></span></div>
+<div class="field"><span class="badge"> </span><span><code>u_city_id_snapshot</code>, <code>v_city_id_snapshot</code> · <code>u_code</code>, <code>u_name</code>, <code>v_code</code>, <code>v_name</code></span></div>
+<div class="field"><span class="badge"> </span><span><code>cost</code> DECIMAL(18,2) · <code>created_at</code></span></div>
+<div class="field"><span class="badge">!</span><span><em>不设指向 cities / roads 的外键：道路被改价或删除，历史快照仍完整可读。</em></span></div>
+</div></section>
+<div class="callout"><span class="pill">快照不可变</span><div><b>为什么要分离“当前图”与“历史运行”：</b>城市与道路记录对应当前可编辑状态；运行记录和选中边快照独立保存当时的规模、成本、连通分量、城市名称、端点与选中边。通过外键级联、SET NULL 与显式事务，删除或修改当前数据不会偷偷改写旧方案；Graph 变化用 64 位指纹识别。</div></div>
+</div></body></html>

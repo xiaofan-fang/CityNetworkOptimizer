@@ -1,0 +1,56 @@
+MySQL audit using config: citywire_app @ 127.0.0.1:3306/citywire
+PASS  API health is OK before DB audit
+PASS  database reset to clean sample
+PASS  all five business tables exist
+PASS  all five tables use InnoDB
+PASS  all five tables use utf8mb4 collation
+PASS  foreign keys exist (>=5): 5
+PASS  CHECK constraints exist (>=7): 13
+PASS  unique constraints exist (>=4): 4
+PASS  roads FKs cascade on city deletion
+PASS  optimization_runs.start_city_id becomes NULL on city deletion
+PASS  run child rows cascade on run deletion
+PASS  run_edges has only run_id FK (endpoint/cost columns are snapshots, not FKs): 1
+PASS  DB constraint rejects roads self loop
+PASS  DB constraint rejects roads reversed/unordered pair
+PASS  DB constraint rejects roads duplicate unordered pair
+PASS  DB constraint rejects roads zero cost
+PASS  DB constraint rejects roads negative cost
+PASS  DB constraint rejects roads missing city FK
+PASS  DB constraint rejects cities duplicate code
+PASS  DB constraint rejects cities duplicate name
+PASS  DB constraint rejects cities invalid x coordinate
+PASS  DB constraint rejects cities invalid y coordinate
+PASS  rejected inserts did not change road count (still 25)
+PASS  audit city created through API
+PASS  audit road created through API
+PASS  two optimized runs created through API
+PASS  run_edges row count matches selected_count for run #7
+PASS  run_components row count matches component_count for run #7
+PASS  result_json is valid JSON with all backend steps for run #7
+PASS  run_edges snapshot endpoint/cost match result JSON for Kruskal run
+PASS  Kruskal run start city is NULL in database
+PASS  run_edges row count matches selected_count for run #8
+PASS  run_components row count matches component_count for run #8
+PASS  result_json is valid JSON with all backend steps for run #8
+PASS  Prim run stores start city snapshot name
+PASS  rollback city created
+PASS  rollback road created
+PASS  temporary failure-injection trigger created
+PASS  delete city reports controlled 500 when road deletion fails
+PASS  city remains after failed delete (transaction rolled back)
+PASS  associated road remains after failed delete (transaction rolled back)
+PASS  database direct check confirms both rows survived rollback
+PASS  after trigger is removed, city+road delete succeeds atomically
+PASS  both city and associated road absent after successful transaction
+PASS  selected road modified after run
+PASS  old result JSON still has original selected-edge snapshot cost after road edit
+PASS  run_edges snapshot cost unchanged after road edit
+PASS  selected road deleted after run
+PASS  old run snapshot still complete after selected road deletion
+PASS  run_edges snapshot rows survive road deletion
+PASS  audit cleanup/reset restores clean sample
+
+==================================================
+DATABASE AUDIT: PASS (51 checks, 0 failures, 0 skipped)
+==================================================

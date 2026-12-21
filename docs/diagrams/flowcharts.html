@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1720px;height:1230px;background:#f4f8fa;color:#143243;font-family:"Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}.page{width:1720px;height:1230px;padding:32px 44px 0;position:relative;overflow:hidden}header .eyebrow{font-size:13px;letter-spacing:.16em;color:#0b8c78;font-weight:800;margin-bottom:4px}header h1{font-size:36px;line-height:1.25;margin:0;font-weight:800}header p{margin:7px 0 0;font-size:16px;color:#607e8d}.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px;height:1045px}.flowcol{border:2px solid #cfe2e8;border-radius:22px;background:white;box-shadow:0 14px 28px rgba(16,52,72,.075);padding:18px 24px 17px;display:flex;flex-direction:column;min-width:0}.flowcol.prim{border-color:#cddaf5}.flowhead{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e4eef1;padding-bottom:11px;margin-bottom:7px}.flowhead .name{font-size:26px;font-weight:800;color:#0a7369}.prim .flowhead .name{color:#305bb3}.flowhead .name small{font-family:"Segoe UI",sans-serif;font-size:13px;font-weight:600;color:#7e96a2;margin-left:8px}.flowhead .cx{font-size:14px;background:#e7f6f1;color:#0a7465;border:1px solid #c3e8df;padding:5px 10px;border-radius:9px;font-weight:750;white-space:nowrap}.prim .flowhead .cx{background:#edf3ff;color:#2e58aa;border-color:#c9daf7}
+.arrow{height:21px;display:flex;align-items:center;justify-content:center;color:#8ba2ae;font-size:18px;line-height:1;flex:0 0 21px}.arrow span{display:block;transform:translateY(-1px)}
+.step{border:1.7px solid #d6e5eb;border-radius:12px;background:#fbfdfe;padding:8px 13px 8px 12px;display:flex;align-items:center;gap:9px;min-height:54px}.step .no{flex:0 0 26px;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#e3f5f1;color:#0a7868;font:800 13px "Bahnschrift",sans-serif}.prim .step .no{background:#eaf1ff;color:#315fb5}.step .txt{font-size:14.8px;line-height:1.55;font-weight:600;color:#315463}.step .txt b{color:#0b6d62}.step .txt code{font-family:"Cascadia Mono","Consolas",monospace;font-size:13.3px;background:#f0f6f8;border-radius:4px;padding:1px 4px;color:#24546a}.step.start,.step.end{border-style:solid;border-radius:30px;justify-content:center;background:#0e3548;border-color:#0e3548;color:white;min-height:48px}.step.end{background:#0b7168;border-color:#0b7168}.prim .step.end{background:#345fb5;border-color:#345fb5}.step.start .txt,.step.end .txt{color:white;font-size:15px}.step.start .txt b,.step.end .txt b{color:#7be8d4}.prim .step.end .txt b{color:#d6e3ff}
+.decision{border:2px dashed #e1b250;border-radius:18px;background:#fffaf0;padding:8px 13px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;color:#7b5519;font-size:14.5px;font-weight:750;text-align:center}.prim .decision{border-color:#88a6e5;background:#f5f8ff;color:#315798}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:3px 0}.branch{border-radius:11px;border:1.5px solid #c4e5dd;background:#f1faf7;padding:8px 11px;min-height:65px}.branch.reject{border-color:#efd5b1;background:#fff8e9}.branch .tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:5px;padding:1px 6px;color:#0a7767;background:#d4f0e9;margin-bottom:2px}.branch.reject .tag{color:#955c13;background:#ffe6be}.branch p{margin:0;font-size:13.2px;line-height:1.55;color:#3b5c69;font-weight:600}.branch code{font-family:"Cascadia Mono",monospace;font-size:12.5px;color:#1d5263}
+.loop{border:1px dashed #8faeba;border-radius:9px;background:#f7fbfc;padding:5px 11px;text-align:center;font-size:13px;color:#567481;line-height:1.5}.loop b{color:#0d7c6d}
+.flowcol .spacer{flex:1}.footnote{position:absolute;left:44px;right:44px;bottom:26px;display:flex;justify-content:space-between;gap:20px;border-top:1px solid #d7e5eb;padding-top:11px;color:#67818f;font-size:13px;line-height:1.6}.footnote b{color:#19495a}
+</style></head><body><div class="page"><header><div class="eyebrow">ALGORITHM FLOW · 城市通信网络布线优化系统</div><h1>两种最小生成树算法的执行流程与正确性依据</h1><p>实现对应 algorithms.c / dsu.c / minheap.c；切分性质与环性质保证接纳的边始终属于某棵最小生成树，贪心合并不会错过最优解。</p></header>
+<div class="cols">
+<section class="flowcol kruskal">
+<div class="flowhead"><div class="name">Kruskal<small>边排序 + 并查集</small></div><div class="cx">O(E log E + E α(V)) · O(V + E)</div></div>
+<div class="step start"><span class="txt"><b>START</b>　读入图 G = (V, E)，E 为带正权值的无向边</span></div>
+<div class="arrow"><span>▼</span></div>
+<div class="step"><span class="no">01</span><span class="txt"><b>归并排序</b>动态边索引数组：按 <code>cost ↑, u ↑, v ↑, id ↑</code> 稳定决胜，同时累计<b>排序比较次数</b>。</span></div>
+<div class="arrow"><span>▼</span></div>
+<div class="step"><span class="no">02</span><span class="txt"><b>初始化并查集</b><code>parent[i]=i</code>，<code>rank[i]=0</code>；每个城市自成一个连通分量。结果数组与累计成本清零。</span></div>
+<div class="arrow"><span>▼</span></div>
+<div class="decision">03　还有未考察的边吗？　有 → 取当前最小边 e=(u,v)</div>
+<div class="arrow"><span>▼</span></div>
+<div class="branches"><div class="branch"><span class="tag">是 · 不同根</span><p><code>find(u) ≠ find(v)</code><br><b>接纳 e</b>：加入结果与累计成本，<b>按秩合并</b>两分量（不形成环）。</p></div><div class="branch reject"><span class="tag">否 · 同根</span><p><code>find(u) = find(v)</code><br><b>拒绝 e</b>：两端已连通，加入必形成环；记录拒绝原因与累计成本。</p></div></div>
+<div class="loop"><b>↺ 返回 03</b>　丢弃已处理边；无论接纳或拒绝，并查集状态与步骤序号继续递增</div>
+<div class="arrow"><span>▼</span></div>
+<div class="step"><span class="no">04</span><span class="txt"><b>无剩余边</b>：计数 visited 边与分量 C；<b>C = 1</b> → 单棵最小生成树；<b>C &gt; 1</b> → 各连通分量最小生成森林（绝不伪装单棵 MST）。</span></div>
+<div class="arrow"><span>▼</span></div>
+<div class="step"><span class="no">05</span><span class="txt"><b>分量汇总</b>：逐分量统计城市数、边数、分量成本；保存 <code>vertex_component</code>、选中边与完整步骤快照。</span></div>
+<div class="arrow"><span>▼</span></div>
+<div class="step end"><span class="txt"><b>END</b>　返回方案、总成本与 <code>steps</code>（初始化 → 接纳/拒绝 → 完成）；空图/单城市场景单独处理</span></div>
+</section>
+<section class="flowcol prim">
+<div class="flowhead"><div class="name">Prim<small>邻接表 + 手写小顶堆</small></div><div class="cx">O(E log V) · O(V + E)</div></div>
+<div class="step start"><span class="txt"><b>START</b>　输入图 G、指定起点 s（Prim 按分量重复启动）</span></div>
+<div class="arrow"><span>▼</span></div>
+<div class="step"><span class="no">01</span><span class="txt"><b>初始化</b><code>key[s]=0</code>，其余 ∞；<code>visited[s]=true</code>，<code>S={s}</code>；<code>key</code> / <code>parent_edge</code> / 小顶堆清零。</span></div>
+<div class="arrow"><span>▼</span></div>
+<div class="step"><span class="no">02</span><span class="txt"><b>扫描当前节点的邻接表</b>：若 v∉S 且 <code>cost &lt; key[v]</code>，更新 key / parent_edge 并 <b>push</b>；否则标记该边拒绝或忽略。访问边计数 +1。</span></div>
+<div class="arrow"><span>▼</span></div>
+<div class="decision">03　堆为空？　否 → 弹出堆顶最小候选 (cost, v, edge)</div>
+<div class="arrow"><span>▼</span></div>
+<div class="branches"><div class="branch"><span class="tag">有效候选</span><p><code>v ∉ S 且 cost = key[v]</code><br><b>接纳</b>：v 加入 S，累计成本，<code>visited_count++</code>；转 02 扫描 v 的邻接边。</p></div><div class="branch reject"><span class="tag">失效条目</span><p><code>v ∈ S</code> 或 <code>cost &gt; key[v]</code><br><b>惰性删除</b>：丢弃堆顶条目并记录 discard，不改累计成本；回到 03。</p></div></div>
+<div class="loop"><b>↺ 堆空 → 当前分量完成</b>　若仍有未访问城市：选最小未访问城市为新起点，回到 01 处理下一连通分量</div>
+<div class="arrow"><span>▼</span></div>
+<div class="step"><span class="no">04</span><span class="txt"><b>所有分量完成</b>：C = 1 → 最小生成树；C &gt; 1 → 最小生成森林。邻接表每条弧扫描一次，堆最多 O(E) 条目，失效项仅弹出一次。</span></div>
+<div class="arrow"><span>▼</span></div>
+<div class="step"><span class="no">05</span><span class="txt"><b>指标与步骤</b>：统计 push/pop、堆比较、邻接扫描、成功松弛；保存 <code>visit_order</code>、分量成本与完整步骤。</span></div>
+<div class="arrow"><span>▼</span></div>
+<div class="step end"><span class="txt"><b>END</b>　返回方案、总成本与 <code>steps</code>（init → select → relax/accept/reject/discard → component_done → finish）</span></div>
+</section>
+</div>
+<div class="footnote"><div><b>等权与并列：</b>Kruskal 用 (cost,u,v,id) 决胜，Prim 用小顶堆 (cost,vertex,edge) 决胜；确定性规则只决定“选哪一条”，不改变最小总成本。</div><div><b>核心不变量：</b>接纳 V − C 条边、每个分量形成一个无环连通子图；总成本与两算法交叉校验。</div></div>
+</div></body></html>
