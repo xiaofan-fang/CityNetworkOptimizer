@@ -20,7 +20,6 @@ static const char *API_SEC_HEADERS = "Cache-Control: no-store\r\nX-Content-Type-
 static const char *STATIC_SEC_HEADERS = "Cache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\nContent-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'\r\n";
 
 static int ms_eq(const struct mg_str s, const char *lit) { size_t n = strlen(lit); return s.len == n && memcmp(s.buf, lit, n) == 0; }
-static int ms_prefix(const struct mg_str s, const char *pfx) { size_t n = strlen(pfx); return s.len >= n && memcmp(s.buf, pfx, n) == 0; }
 
 static void respond_bytes(struct mg_connection *c, int status, const char *ctype, const char *body, size_t len, int is_static) {
     char headers[900]; snprintf(headers, sizeof(headers), "Content-Type: %s\r\n%s", ctype, is_static ? STATIC_SEC_HEADERS : API_SEC_HEADERS);
@@ -89,7 +88,7 @@ static void send_db_failure(struct mg_connection *c, const char *what) { char ms
 
 static void now_local_string(char *buf, size_t cap) {
     time_t t = time(NULL); struct tm tmv;
-#ifdef _MSC_VER
+#ifdef _WIN32
     localtime_s(&tmv, &t);
 #else
     localtime_r(&t, &tmv);
@@ -98,7 +97,6 @@ static void now_local_string(char *buf, size_t cap) {
 }
 
 /* ---------- graph loading and shared JSON pieces ---------- */
-static void graph_stats_free(int *labels) { free(labels); }
 static int compute_graph_stats(const Graph *g, int **labels_out, int *comp_out, int *connected_out, char fingerprint[17]) {
     *labels_out = NULL; *comp_out = 0; *connected_out = 0;
     if (g->n > 0) { int *labels = (int *)calloc((size_t)g->n, sizeof(int)); if (!labels) return -1; int cc = graph_components(g, labels); if (cc < 0) { free(labels); return -1; } *labels_out = labels; *comp_out = cc; *connected_out = (cc == 1); }
@@ -177,14 +175,17 @@ static void summary_from_result(RunSummary *s, long long id, const char *created
 
 /* ---------- input validation helpers ---------- */
 static int parse_positive_id(const char *s, long long *out) {
-    if (!s || !*s) return 0; for (const char *p = s; *p; p++) if (!isdigit((unsigned char)*p)) return 0;
+    if (!s || !*s) return 0;
+    for (const char *p = s; *p; p++)
+        if (!isdigit((unsigned char)*p)) return 0;
     errno = 0; char *end = NULL; unsigned long long v = strtoull(s, &end, 10); if (errno || !end || *end || v == 0 || v > 9007199254740991ULL) return 0; *out = (long long)v; return 1;
 }
 static int uri_id_route(const char *path, const char *base, long long *id, const char **tail) {
     size_t bl = strlen(base); if (strncmp(path, base, bl) != 0) return 0;
     const char *p = path + bl; if (*p == '/') p++; if (!*p) return 0;
     const char *q = p; while (*q && *q != '/') q++; { size_t n = (size_t)(q - p); if (n == 0 || n > 20) return 0; char tmp[24]; memcpy(tmp, p, n); tmp[n] = 0; if (!parse_positive_id(tmp, id)) return 0; }
-    if (tail) *tail = q; return 1;
+    if (tail) *tail = q;
+    return 1;
 }
 typedef struct { char code[CW_CODE_CAP]; char name[CW_NAME_CAP]; char description[CW_DESC_CAP]; double x, y; } CityInput;
 typedef struct { long long a_id, b_id; double cost; char note[CW_NOTE_CAP]; } RoadInput;
@@ -354,7 +355,14 @@ static void handle_optimize(AppContext *app, struct mg_connection *c, struct mg_
         long long run_id = 0; char created[40] = ""; char derr[512]; DbResult drc = db_insert_run(app->db, &g, &res, rjson, &run_id, created, sizeof(created), derr, sizeof(derr));
         if (drc != DB_OK) { log_db_failure("insert run", app->db); free(rjson); algo_result_free(&res); sb_free(&out); free_graph_records(cities, roads); graph_free(&g); send_db_failure(c, "保存优化运行"); return; }
         RunSummary sum; summary_from_result(&sum, run_id, created, &g, &res);
-        if (ai) sb_append_char(&out, ','); sb_appendf(&out, "{\"run_id\":%lld,\"created_at\":", run_id); sb_append_json_string(&out, created); sb_append(&out, ",\"summary\":"); append_summary_json(&out, &sum); sb_append(&out, ",\"result\":"); sb_append(&out, rjson); sb_append_char(&out, '}');
+        if (ai) sb_append_char(&out, ',');
+        sb_appendf(&out, "{\"run_id\":%lld,\"created_at\":", run_id);
+        sb_append_json_string(&out, created);
+        sb_append(&out, ",\"summary\":");
+        append_summary_json(&out, &sum);
+        sb_append(&out, ",\"result\":");
+        sb_append(&out, rjson);
+        sb_append_char(&out, '}');
         free(rjson); algo_result_free(&res);
     }
     sb_append(&out, "]}"); char *text = sb_detach(&out); free_graph_records(cities, roads); graph_free(&g);

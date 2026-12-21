@@ -13,7 +13,7 @@
 1. 启动 CLion 2026.1。
 2. 选择 **File → Open**，选中本项目的 **CityNetworkOptimizer** 文件夹（本 README 所在目录），以 CMake 项目打开。
 3. 等待 CLion 完成 CMake 同步（Project 树出现 `citywire_server`、`citywire_tests`、`citywire_bench` 等目标）。
-   - 工具链：Visual Studio 的 MSVC（x64）+ Ninja。
+   - 工具链：CLion 2026.2 自带的 **MinGW GCC 15.2（x64）+ Ninja**，或 Visual Studio 的 MSVC（x64）+ Ninja，均可。
    - CMakeLists.txt 通过系统环境变量 **MYSQL_HOME**（本机为 `D:\MYSOL program`）找到 MySQL Connector/C。
    - 如果 CMake 提示找不到 MySQL：Settings → Build, Execution, Deployment → CMake 的 CMake options 加入 `-DMYSQL_ROOT="D:/MYSOL program"`，点 Reload CMake Project。
 4. 右上角运行配置选择 **citywire_server**，点绿色三角 Run（或 Shift+F10）。
@@ -67,6 +67,6 @@ CLion 会自行生成 `cmake-build-debug/`（构建目录，可删、无需提�
 
 ## 五、已知限制
 
-- 实际数据库为 MySQL 9.6.0；未在 MySQL 8.0、Linux/GCC 上重新测试。服务仅本机 127.0.0.1 的 HTTP，未做并发/公网压测。
+- 实际数据库为 MySQL 9.6.0；未在 MySQL 8.0 或 Linux 上重新测试。Windows 下已实测 MSVC 19.51 与 CLion MinGW GCC 15.2 两套工具链。服务仅本机 127.0.0.1 的 HTTP，未做并发/公网压测。
 - 样例数据为课程验证用构造数据：12 城 / 25 路（连通），10 城 / 12 路（2 分量）；坐标为绘图坐标，成本单位为万元，仅示相对造价。
 - 性能基准只代表本机、本实现、已测范围（最大 200 城 / 19,900 路）；不构成对任意图的性能承诺。
