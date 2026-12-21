@@ -157,7 +157,12 @@
               <ol class="code-lines" id="algoCodeLines" aria-label="算法核心代码，高亮当前执行行"></ol>
             </div>
             <p class="reason-text" id="algoReason">选择算法与起点，点击“运行并播放”开始查看 C 后端生成的每一步。</p>
-            <div class="code-stats"><span>累计 <b id="algoCumulative">0.00</b> 万元</span><span>已接纳 <b id="algoAccepted">0</b></span><span>已拒绝 <b id="algoRejected">0</b></span><span>分量 <b id="algoComponents">—</b></span></div>
+            <div class="code-stats" aria-label="当前步骤实时统计">
+              <div class="code-stat total"><span class="code-stat-label">累计成本</span><span class="code-stat-value"><strong id="algoCumulative">0.00</strong><small>万元</small></span></div>
+              <div class="code-stat"><span class="code-stat-label">已接纳</span><span class="code-stat-value"><strong id="algoAccepted">0</strong><small>条</small></span></div>
+              <div class="code-stat"><span class="code-stat-label">已拒绝</span><span class="code-stat-value"><strong id="algoRejected">0</strong><small>条</small></span></div>
+              <div class="code-stat"><span class="code-stat-label">连通分量</span><span class="code-stat-value"><strong id="algoComponents">—</strong><small>个</small></span></div>
+            </div>
             <div class="transport-row" role="group" aria-label="播放控制">
               <button type="button" class="transport-btn" id="btnAlgoPrev" title="上一步" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-9 6 9 6V6Z"/></svg><span>上一步</span></button>
               <button type="button" class="transport-btn primary" id="btnAlgoPlay" title="播放 / 暂停" aria-label="播放或暂停"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="algoPlayIcon" d="M7 5v14l11-7L7 5Z"/></svg><span id="algoPlayLabel">开始</span></button>
